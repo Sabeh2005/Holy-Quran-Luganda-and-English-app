@@ -5,25 +5,31 @@
 /* Quran App Design System - Islamic-inspired with multiple themes */
 
 /* Import Arabic Fonts */
+/* Noorehuda - Default Quran font */
 @font-face {
   font-family: 'Noorehuda';
-  src: url('https://fonts.qurancdn.com/fonts/noorehuda/noorehuda.ttf') format('truetype');
+  src: url('https://static.qurancdn.com/fonts/noorehuda/v1/noorehuda.woff2') format('woff2'),
+       url('https://static.qurancdn.com/fonts/noorehuda/v1/noorehuda.woff') format('woff'),
+       url('https://static.qurancdn.com/fonts/noorehuda/v1/noorehuda.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
+/* UthmanicHafs - Uthmani script */
 @font-face {
   font-family: 'UthmanicHafs';
-  src: url('https://fonts.qurancdn.com/fonts/uthmanic_hafs/uthmanic_hafs.woff2') format('woff2');
+  src: url('https://static.qurancdn.com/fonts/quran/hafs/v2/ttf/p1.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
+/* IndoPak - Nastaleeq style */
 @font-face {
   font-family: 'IndoPak';
-  src: url('https://fonts.qurancdn.com/fonts/indopak/indopak-nastaleeq-waqf-lazim-v4.2.1.ttf') format('truetype');
+  src: url('https://static.qurancdn.com/fonts/quran/indopak/v1/nastaleeq.woff2') format('woff2'),
+       url('https://static.qurancdn.com/fonts/quran/indopak/v1/nastaleeq.woff') format('woff');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -347,15 +353,15 @@
   }
 
   .font-noorehuda {
-    font-family: 'Noorehuda', 'Traditional Arabic', serif;
+    font-family: 'Noorehuda', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif !important;
   }
 
   .font-uthmani {
-    font-family: 'UthmanicHafs', 'Traditional Arabic', serif;
+    font-family: 'UthmanicHafs', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif !important;
   }
 
   .font-indopak {
-    font-family: 'IndoPak', 'Traditional Arabic', serif;
+    font-family: 'IndoPak', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif !important;
   }
 
   .translation-text {

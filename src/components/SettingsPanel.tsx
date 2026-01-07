@@ -154,12 +154,14 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose })
                     <span className="font-medium">{font.label}</span>
                   </div>
                   <span 
-                    className={cn(
-                      "text-xl",
-                      font.value === 'noorehuda' && 'font-noorehuda',
-                      font.value === 'uthmani' && 'font-uthmani',
-                      font.value === 'indopak' && 'font-indopak'
-                    )}
+                    className="text-xl"
+                    style={{
+                      fontFamily: font.value === 'uthmani' 
+                        ? "'UthmanicHafs', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif" 
+                        : font.value === 'indopak' 
+                          ? "'IndoPak', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif"
+                          : "'Noorehuda', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif",
+                    }}
                     dir="rtl"
                   >
                     {font.sample}
@@ -184,8 +186,15 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose })
               className="w-full"
             />
             <p 
-              className="mt-3 font-noorehuda text-center text-primary"
-              style={{ fontSize: `${settings.arabicFontSize}px` }}
+              className="mt-3 text-center text-primary"
+              style={{ 
+                fontSize: `${settings.arabicFontSize}px`,
+                fontFamily: settings.arabicFont === 'uthmani' 
+                  ? "'UthmanicHafs', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif" 
+                  : settings.arabicFont === 'indopak' 
+                    ? "'IndoPak', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif"
+                    : "'Noorehuda', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif",
+              }}
               dir="rtl"
             >
               بِسۡمِ ٱللَّهِ

@@ -151,6 +151,11 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
             style={{ 
               fontSize: `${settings.arabicFontSize}px`,
               color: settings.arabicFontColor,
+              fontFamily: settings.arabicFont === 'uthmani' 
+                ? "'UthmanicHafs', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif" 
+                : settings.arabicFont === 'indopak' 
+                  ? "'IndoPak', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif"
+                  : "'Noorehuda', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif",
             }}
             dir="rtl"
           >
