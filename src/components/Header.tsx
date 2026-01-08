@@ -1,7 +1,8 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Search, Settings } from 'lucide-react';
+import { ArrowLeft, Search, Settings, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 interface HeaderProps {
   title?: string;
@@ -21,6 +22,8 @@ export const Header: React.FC<HeaderProps> = ({
   const navigate = useNavigate();
   const location = useLocation();
   const isHomePage = location.pathname === '/';
+
+  const { canInstall, install } = usePWAInstall();
 
   return (
     <header className="sticky top-0 z-40 w-full">
@@ -85,6 +88,17 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Settings className="h-5 w-5" />
             </Button>
+            {canInstall && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={install}
+                className="text-primary-foreground hover:bg-primary-foreground/20"
+                title="Install App"
+              >
+                <Download className="h-5 w-5" />
+              </Button>
+            )}
           </div>
         </div>
       </div>
