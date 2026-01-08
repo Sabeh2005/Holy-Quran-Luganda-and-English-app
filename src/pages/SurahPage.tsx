@@ -5,7 +5,7 @@ import { Header } from '@/components/Header';
 import { VerseCard } from '@/components/VerseCard';
 import { SearchDialog } from '@/components/SearchDialog';
 import { SettingsPanel } from '@/components/SettingsPanel';
-import { SurahNavigator } from '@/components/SurahNavigator';
+
 import { useQuranData } from '@/hooks/useQuranData';
 import { useQuranStore } from '@/store/quranStore';
 import { getSurahInfo, getSurahDisplayName } from '@/data/surahNames';
@@ -15,7 +15,6 @@ const SurahPage = () => {
   const [searchParams] = useSearchParams();
   const [searchOpen, setSearchOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [navigatorOpen, setNavigatorOpen] = useState(false);
   const { getSurah, loading, error } = useQuranData();
   const { settings, setLastReadPosition } = useQuranStore();
   const verseRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
@@ -115,9 +114,7 @@ const SurahPage = () => {
         subtitle={`${surah.totalVerses} verses • ${surah.revelationType}`}
         onSearchClick={() => setSearchOpen(true)}
         onSettingsClick={() => setSettingsOpen(true)}
-        onNavigatorClick={() => setNavigatorOpen(true)}
         showBack
-        showNavigator
       />
 
       <main className="container mx-auto py-6 px-4">
@@ -155,7 +152,6 @@ const SurahPage = () => {
 
       <SearchDialog isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       <SettingsPanel isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
-      <SurahNavigator isOpen={navigatorOpen} onClose={() => setNavigatorOpen(false)} currentSurah={surahNum} />
     </div>
   );
 };

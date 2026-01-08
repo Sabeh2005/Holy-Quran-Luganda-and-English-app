@@ -36,7 +36,9 @@ const defaultSettings: AppSettings = {
   nightMode: false,
   arabicFont: 'noorehuda',
   arabicFontSize: 28,
+  translationFont: 'default',
   translationFontSize: 16,
+  translationDisplay: 'all',
   arabicFontColor: '#166534', // Green
   translationFontColor: '#1f2937', // Gray
   themeColor: 'green',

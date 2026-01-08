@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Search, Settings, List } from 'lucide-react';
+import { ArrowLeft, Search, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface HeaderProps {
@@ -8,9 +8,7 @@ interface HeaderProps {
   subtitle?: string;
   onSearchClick: () => void;
   onSettingsClick: () => void;
-  onNavigatorClick?: () => void;
   showBack?: boolean;
-  showNavigator?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({ 
@@ -18,9 +16,7 @@ export const Header: React.FC<HeaderProps> = ({
   subtitle,
   onSearchClick, 
   onSettingsClick,
-  onNavigatorClick,
   showBack = false,
-  showNavigator = false
 }) => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -73,16 +69,6 @@ export const Header: React.FC<HeaderProps> = ({
           )}
 
           <div className="flex items-center gap-2">
-            {showNavigator && onNavigatorClick && (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={onNavigatorClick}
-                className="text-primary-foreground hover:bg-primary-foreground/20"
-              >
-                <List className="h-5 w-5" />
-              </Button>
-            )}
             <Button
               variant="ghost"
               size="icon"

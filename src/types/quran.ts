@@ -38,6 +38,8 @@ export interface CombinedSurah {
 }
 
 export type ArabicFont = 'noorehuda' | 'uthmani' | 'indopak';
+export type TranslationFont = 'default' | 'times-new-roman' | 'tw-cen-mt' | 'georgia' | 'palatino' | 'garamond';
+export type TranslationDisplay = 'all' | 'luganda' | 'english' | 'off';
 export type ThemeColor = 'green' | 'blue' | 'purple' | 'gold-rose' | 'orange' | 'brown' | 'black';
 export type HighlightColor = 'yellow' | 'green' | 'blue' | 'pink' | 'orange' | 'purple' | 'red' | 'teal' | 'lime' | 'rose' | null;
 export type BookmarkColor = 'red' | 'blue' | 'yellow' | 'purple' | 'green' | 'orange' | 'pink' | 'teal' | 'lime' | 'brown' | null;
@@ -58,7 +60,9 @@ export interface AppSettings {
   nightMode: boolean;
   arabicFont: ArabicFont;
   arabicFontSize: number;
+  translationFont: TranslationFont;
   translationFontSize: number;
+  translationDisplay: TranslationDisplay;
   arabicFontColor: string;
   translationFontColor: string;
   themeColor: ThemeColor;
