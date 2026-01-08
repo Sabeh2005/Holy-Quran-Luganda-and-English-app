@@ -12,7 +12,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ 
-  title = 'The Holy Quran',
+  title = 'Holy Quran Luganda and English',
   subtitle,
   onSearchClick, 
   onSettingsClick,
