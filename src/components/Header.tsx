@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Search, Settings, BookOpen } from 'lucide-react';
+import { ArrowLeft, Search, Settings, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface HeaderProps {
@@ -8,18 +8,23 @@ interface HeaderProps {
   subtitle?: string;
   onSearchClick: () => void;
   onSettingsClick: () => void;
+  onNavigatorClick?: () => void;
   showBack?: boolean;
+  showNavigator?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({ 
-  title = 'Holy Quran Luganda and English',
+  title,
   subtitle,
   onSearchClick, 
   onSettingsClick,
-  showBack = false
+  onNavigatorClick,
+  showBack = false,
+  showNavigator = false
 }) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const isHomePage = location.pathname === '/';
 
   return (
     <header className="sticky top-0 z-40 w-full">
@@ -35,20 +40,49 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <ArrowLeft className="h-5 w-5" />
               </Button>
+            ) : null}
+            
+            {isHomePage ? (
+              <div className="flex flex-col items-center">
+                {/* Islamic calligraphy style header */}
+                <div className="w-16 h-16 rounded-full bg-primary-foreground/20 flex items-center justify-center border-2 border-primary-foreground/30">
+                  <span className="text-2xl font-noorehuda text-primary-foreground" dir="rtl">
+                    القرآن
+                  </span>
+                </div>
+              </div>
             ) : (
-              <div className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center">
-                <BookOpen className="h-5 w-5 text-primary-foreground" />
+              <div>
+                <h1 className="text-lg font-bold text-primary-foreground">{title}</h1>
+                {subtitle && (
+                  <p className="text-sm text-primary-foreground/80">{subtitle}</p>
+                )}
               </div>
             )}
-            <div>
-              <h1 className="text-lg font-bold text-primary-foreground">{title}</h1>
-              {subtitle && (
-                <p className="text-sm text-primary-foreground/80">{subtitle}</p>
-              )}
-            </div>
           </div>
 
+          {isHomePage && (
+            <div className="flex-1 text-center">
+              <p className="text-xl font-noorehuda text-primary-foreground" dir="rtl">
+                القرآن الكريم
+              </p>
+              <p className="text-sm text-primary-foreground/90 font-medium">
+                Holy Quran Luganda and English
+              </p>
+            </div>
+          )}
+
           <div className="flex items-center gap-2">
+            {showNavigator && onNavigatorClick && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={onNavigatorClick}
+                className="text-primary-foreground hover:bg-primary-foreground/20"
+              >
+                <List className="h-5 w-5" />
+              </Button>
+            )}
             <Button
               variant="ghost"
               size="icon"

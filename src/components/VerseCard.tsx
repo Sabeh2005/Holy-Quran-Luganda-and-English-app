@@ -6,6 +6,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import { useQuranStore } from '@/store/quranStore';
 import type { CombinedVerse, BookmarkColor, HighlightColor } from '@/types/quran';
 import { toast } from '@/hooks/use-toast';
@@ -18,17 +19,29 @@ interface VerseCardProps {
 }
 
 const bookmarkColors: { color: BookmarkColor; className: string; label: string }[] = [
-  { color: 'red', className: 'bg-bookmark-red', label: 'Red' },
-  { color: 'blue', className: 'bg-bookmark-blue', label: 'Blue' },
-  { color: 'yellow', className: 'bg-bookmark-yellow', label: 'Yellow' },
-  { color: 'purple', className: 'bg-bookmark-purple', label: 'Purple' },
+  { color: 'red', className: 'bg-red-500', label: 'Red' },
+  { color: 'blue', className: 'bg-blue-500', label: 'Blue' },
+  { color: 'yellow', className: 'bg-yellow-500', label: 'Yellow' },
+  { color: 'purple', className: 'bg-purple-500', label: 'Purple' },
+  { color: 'green', className: 'bg-green-500', label: 'Green' },
+  { color: 'orange', className: 'bg-orange-500', label: 'Orange' },
+  { color: 'pink', className: 'bg-pink-500', label: 'Pink' },
+  { color: 'teal', className: 'bg-teal-500', label: 'Teal' },
+  { color: 'lime', className: 'bg-lime-500', label: 'Lime' },
+  { color: 'brown', className: 'bg-amber-800', label: 'Brown' },
 ];
 
 const highlightColors: { color: HighlightColor; className: string; label: string }[] = [
-  { color: 'yellow', className: 'bg-highlight-yellow', label: 'Yellow' },
-  { color: 'green', className: 'bg-highlight-green', label: 'Green' },
-  { color: 'blue', className: 'bg-highlight-blue', label: 'Blue' },
-  { color: 'pink', className: 'bg-highlight-pink', label: 'Pink' },
+  { color: 'yellow', className: 'bg-yellow-200 dark:bg-yellow-800', label: 'Yellow' },
+  { color: 'green', className: 'bg-green-200 dark:bg-green-800', label: 'Green' },
+  { color: 'blue', className: 'bg-blue-200 dark:bg-blue-800', label: 'Blue' },
+  { color: 'pink', className: 'bg-pink-200 dark:bg-pink-800', label: 'Pink' },
+  { color: 'orange', className: 'bg-orange-200 dark:bg-orange-800', label: 'Orange' },
+  { color: 'purple', className: 'bg-purple-200 dark:bg-purple-800', label: 'Purple' },
+  { color: 'red', className: 'bg-red-200 dark:bg-red-800', label: 'Red' },
+  { color: 'teal', className: 'bg-teal-200 dark:bg-teal-800', label: 'Teal' },
+  { color: 'lime', className: 'bg-lime-200 dark:bg-lime-800', label: 'Lime' },
+  { color: 'rose', className: 'bg-rose-200 dark:bg-rose-800', label: 'Rose' },
 ];
 
 export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahName }) => {
@@ -40,13 +53,8 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
 
   const getHighlightClass = () => {
     if (!highlight?.color) return '';
-    switch (highlight.color) {
-      case 'yellow': return 'highlight-yellow';
-      case 'green': return 'highlight-green';
-      case 'blue': return 'highlight-blue';
-      case 'pink': return 'highlight-pink';
-      default: return '';
-    }
+    const found = highlightColors.find(h => h.color === highlight.color);
+    return found ? found.className : '';
   };
 
   const getArabicFontClass = () => {
@@ -55,6 +63,12 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
       case 'indopak': return 'font-indopak';
       default: return 'font-noorehuda';
     }
+  };
+
+  const getBookmarkColorClass = () => {
+    if (!bookmark?.color) return '';
+    const found = bookmarkColors.find(b => b.color === bookmark.color);
+    return found ? found.className : '';
   };
 
   const handleCopy = async () => {
@@ -120,7 +134,7 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
   return (
     <div 
       className={cn(
-        "verse-card animate-fade-in relative",
+        "verse-card animate-fade-in relative overflow-hidden",
         getHighlightClass()
       )}
       style={{ animationDelay: `${(verse.verseNumber % 10) * 50}ms` }}
@@ -130,10 +144,7 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
         <div 
           className={cn(
             "absolute top-0 right-4 w-4 h-8 rounded-b-sm",
-            bookmark.color === 'red' && 'bg-bookmark-red',
-            bookmark.color === 'blue' && 'bg-bookmark-blue',
-            bookmark.color === 'yellow' && 'bg-bookmark-yellow',
-            bookmark.color === 'purple' && 'bg-bookmark-purple'
+            getBookmarkColorClass()
           )}
         />
       )}
@@ -144,10 +155,10 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
           {verse.verseNumber}
         </div>
 
-        <div className="flex-1 space-y-4">
-          {/* Arabic text */}
+        <div className="flex-1 min-w-0 space-y-4">
+          {/* Arabic text - with word-wrap for long text */}
           <p 
-            className={cn("arabic-text text-right leading-loose", getArabicFontClass())}
+            className={cn("arabic-text text-right leading-loose break-words", getArabicFontClass())}
             style={{ 
               fontSize: `${settings.arabicFontSize}px`,
               color: settings.arabicFontColor,
@@ -156,6 +167,8 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
                 : settings.arabicFont === 'indopak' 
                   ? "'IndoPak', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif"
                   : "'Noorehuda', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif",
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
             }}
             dir="rtl"
           >
@@ -164,10 +177,12 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
 
           {/* Luganda translation */}
           <p 
-            className="translation-text border-l-2 border-primary/30 pl-4"
+            className="translation-text border-l-2 border-primary/30 pl-4 break-words"
             style={{ 
               fontSize: `${settings.translationFontSize}px`,
               color: settings.translationFontColor,
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
             }}
           >
             <span className="text-xs font-semibold text-primary uppercase tracking-wide block mb-1">
@@ -178,10 +193,12 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
 
           {/* English translation */}
           <p 
-            className="translation-text border-l-2 border-secondary-foreground/30 pl-4"
+            className="translation-text border-l-2 border-secondary-foreground/30 pl-4 break-words"
             style={{ 
               fontSize: `${settings.translationFontSize}px`,
               color: settings.translationFontColor,
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
             }}
           >
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide block mb-1">
@@ -209,8 +226,9 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
               <span className="sr-only">Bookmark</span>
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-2" align="end">
-            <div className="flex gap-2">
+          <PopoverContent className="w-auto p-3 bg-popover" align="end">
+            <p className="text-xs font-medium mb-2 text-muted-foreground">Select bookmark color</p>
+            <div className="grid grid-cols-5 gap-2">
               {bookmarkColors.map((bc) => (
                 <button
                   key={bc.color}
@@ -242,8 +260,9 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
               <span className="sr-only">Highlight</span>
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-2" align="end">
-            <div className="flex gap-2">
+          <PopoverContent className="w-auto p-3 bg-popover" align="end">
+            <p className="text-xs font-medium mb-2 text-muted-foreground">Select highlight color</p>
+            <div className="grid grid-cols-5 gap-2">
               {highlightColors.map((hc) => (
                 <button
                   key={hc.color}

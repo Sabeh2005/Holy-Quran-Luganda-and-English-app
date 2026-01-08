@@ -38,9 +38,9 @@ export interface CombinedSurah {
 }
 
 export type ArabicFont = 'noorehuda' | 'uthmani' | 'indopak';
-export type ThemeColor = 'green' | 'blue' | 'purple' | 'gold-rose' | 'orange' | 'brown';
-export type HighlightColor = 'yellow' | 'green' | 'blue' | 'pink' | null;
-export type BookmarkColor = 'red' | 'blue' | 'yellow' | 'purple' | null;
+export type ThemeColor = 'green' | 'blue' | 'purple' | 'gold-rose' | 'orange' | 'brown' | 'black';
+export type HighlightColor = 'yellow' | 'green' | 'blue' | 'pink' | 'orange' | 'purple' | 'red' | 'teal' | 'lime' | 'rose' | null;
+export type BookmarkColor = 'red' | 'blue' | 'yellow' | 'purple' | 'green' | 'orange' | 'pink' | 'teal' | 'lime' | 'brown' | null;
 
 export interface VerseBookmark {
   surahNumber: number;

@@ -279,6 +279,42 @@
     --ornament-color: 25 40% 45%;
   }
 
+  /* Black Theme */
+  .theme-black {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 70%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 80%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 85%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 70%;
+
+    --verse-bg: 0 0% 10%;
+    --verse-border: 0 0% 18%;
+    --arabic-color: 0 0% 90%;
+    --translation-color: 0 0% 85%;
+    --header-gradient-start: 0 0% 15%;
+    --header-gradient-end: 0 0% 25%;
+    --ornament-color: 0 0% 70%;
+  }
+
   /* Dark Mode (Night Mode) */
   .dark {
     --background: 160 15% 8%;
@@ -330,6 +366,42 @@
     --sidebar-accent-foreground: 142 55% 65%;
     --sidebar-border: 160 15% 20%;
     --sidebar-ring: 142 55% 45%;
+  }
+
+  /* Dark mode with Black theme */
+  .dark.theme-black {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 75%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 85%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 90%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 75%;
+
+    --verse-bg: 0 0% 8%;
+    --verse-border: 0 0% 15%;
+    --arabic-color: 0 0% 92%;
+    --translation-color: 0 0% 88%;
+    --header-gradient-start: 0 0% 12%;
+    --header-gradient-end: 0 0% 20%;
+    --ornament-color: 0 0% 75%;
   }
 }
 
@@ -444,6 +516,20 @@
   /* Search highlight */
   .search-highlight {
     @apply bg-yellow-200 dark:bg-yellow-800 rounded px-0.5;
+  }
+
+  /* Slide in animation */
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out forwards;
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
   }
 }
 
