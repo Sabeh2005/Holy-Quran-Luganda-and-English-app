@@ -28,7 +28,7 @@ const Index = () => {
 
     // Apply theme color
     document.documentElement.classList.remove(
-      'theme-blue', 'theme-purple', 'theme-gold-rose', 'theme-orange', 'theme-brown'
+      'theme-blue', 'theme-purple', 'theme-gold-rose', 'theme-orange', 'theme-brown', 'theme-black'
     );
     if (settings.themeColor !== 'green') {
       document.documentElement.classList.add(`theme-${settings.themeColor}`);
@@ -59,6 +59,23 @@ const Index = () => {
       </div>
     );
   }
+
+  // Get bookmark color class
+  const getBookmarkColorClass = (color: string) => {
+    const colorMap: Record<string, string> = {
+      red: 'bg-red-500',
+      blue: 'bg-blue-500',
+      yellow: 'bg-yellow-500',
+      purple: 'bg-purple-500',
+      green: 'bg-green-500',
+      orange: 'bg-orange-500',
+      pink: 'bg-pink-500',
+      teal: 'bg-teal-500',
+      lime: 'bg-lime-500',
+      brown: 'bg-amber-800',
+    };
+    return colorMap[color] || 'bg-primary';
+  };
 
   // Group bookmarks by surah
   const bookmarksBySurah = bookmarks.reduce((acc, bookmark) => {

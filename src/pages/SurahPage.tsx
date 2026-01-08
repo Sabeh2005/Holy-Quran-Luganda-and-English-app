@@ -5,6 +5,7 @@ import { Header } from '@/components/Header';
 import { VerseCard } from '@/components/VerseCard';
 import { SearchDialog } from '@/components/SearchDialog';
 import { SettingsPanel } from '@/components/SettingsPanel';
+import { SurahNavigator } from '@/components/SurahNavigator';
 import { useQuranData } from '@/hooks/useQuranData';
 import { useQuranStore } from '@/store/quranStore';
 import { getSurahInfo, getSurahDisplayName } from '@/data/surahNames';
@@ -14,6 +15,7 @@ const SurahPage = () => {
   const [searchParams] = useSearchParams();
   const [searchOpen, setSearchOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [navigatorOpen, setNavigatorOpen] = useState(false);
   const { getSurah, loading, error } = useQuranData();
   const { settings, setLastReadPosition } = useQuranStore();
   const verseRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
@@ -32,7 +34,7 @@ const SurahPage = () => {
     }
 
     document.documentElement.classList.remove(
-      'theme-blue', 'theme-purple', 'theme-gold-rose', 'theme-orange', 'theme-brown'
+      'theme-blue', 'theme-purple', 'theme-gold-rose', 'theme-orange', 'theme-brown', 'theme-black'
     );
     if (settings.themeColor !== 'green') {
       document.documentElement.classList.add(`theme-${settings.themeColor}`);
@@ -113,19 +115,20 @@ const SurahPage = () => {
         subtitle={`${surah.totalVerses} verses • ${surah.revelationType}`}
         onSearchClick={() => setSearchOpen(true)}
         onSettingsClick={() => setSettingsOpen(true)}
+        onNavigatorClick={() => setNavigatorOpen(true)}
         showBack
+        showNavigator
       />
 
       <main className="container mx-auto py-6 px-4">
-        {/* Surah header */}
+        {/* Surah header - removed English meaning */}
         <div className="text-center mb-8 p-6 rounded-2xl bg-card border border-border">
-          <p className="text-3xl font-noorehuda text-primary mb-2" dir="rtl">
+          <p className="text-4xl font-noorehuda text-primary mb-2" dir="rtl">
             {surahInfo.arabic}
           </p>
-          <h2 className="text-xl font-semibold text-foreground">
+          <h2 className="text-2xl font-semibold text-foreground">
             {surahInfo.transliteration}
           </h2>
-          <p className="text-muted-foreground">{surahInfo.english}</p>
           <div className="flex items-center justify-center gap-4 mt-3 text-sm text-muted-foreground">
             <span>{surah.totalVerses} Verses</span>
             <span>•</span>
@@ -152,6 +155,7 @@ const SurahPage = () => {
 
       <SearchDialog isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       <SettingsPanel isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <SurahNavigator isOpen={navigatorOpen} onClose={() => setNavigatorOpen(false)} currentSurah={surahNum} />
     </div>
   );
 };
