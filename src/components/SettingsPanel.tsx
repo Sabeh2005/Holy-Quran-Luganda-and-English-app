@@ -1,12 +1,12 @@
 import React from 'react';
-import { X, Moon, Sun, Type, Palette } from 'lucide-react';
+import { X, Moon, Sun, Type, Palette, Languages } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useQuranStore } from '@/store/quranStore';
-import type { ArabicFont, ThemeColor } from '@/types/quran';
+import type { ArabicFont, ThemeColor, TranslationFont, TranslationDisplay } from '@/types/quran';
 import { cn } from '@/lib/utils';
 
 interface SettingsPanelProps {
@@ -18,6 +18,22 @@ const arabicFonts: { value: ArabicFont; label: string; sample: string }[] = [
   { value: 'noorehuda', label: 'Noorehuda', sample: 'بِسۡمِ ٱللَّهِ' },
   { value: 'uthmani', label: 'Usmani (Uthmanic)', sample: 'بِسۡمِ ٱللَّهِ' },
   { value: 'indopak', label: 'Indo-Pak', sample: 'بِسۡمِ ٱللَّهِ' },
+];
+
+const translationFonts: { value: TranslationFont; label: string }[] = [
+  { value: 'default', label: 'System Default' },
+  { value: 'times-new-roman', label: 'Times New Roman' },
+  { value: 'tw-cen-mt', label: 'TW Cen MT' },
+  { value: 'georgia', label: 'Georgia' },
+  { value: 'palatino', label: 'Palatino' },
+  { value: 'garamond', label: 'Garamond' },
+];
+
+const translationDisplayOptions: { value: TranslationDisplay; label: string }[] = [
+  { value: 'all', label: 'Show All Translations' },
+  { value: 'luganda', label: 'Luganda Only' },
+  { value: 'english', label: 'English Only' },
+  { value: 'off', label: 'Hide Translations' },
 ];
 
 const themeColors: { value: ThemeColor; label: string; className: string }[] = [
@@ -112,6 +128,17 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose })
     }
   };
 
+  const getTranslationFontFamily = (font: TranslationFont): string => {
+    switch (font) {
+      case 'times-new-roman': return '"Times New Roman", Times, serif';
+      case 'tw-cen-mt': return '"Tw Cen MT", "Century Gothic", sans-serif';
+      case 'georgia': return 'Georgia, serif';
+      case 'palatino': return '"Palatino Linotype", "Book Antiqua", Palatino, serif';
+      case 'garamond': return 'Garamond, "Times New Roman", serif';
+      default: return 'system-ui, sans-serif';
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -174,6 +201,34 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose })
               </div>
             </section>
 
+            {/* Translation Display */}
+            <section>
+              <div className="flex items-center gap-2 mb-4">
+                <Languages className="h-5 w-5 text-primary" />
+                <h3 className="font-semibold">Translation Display</h3>
+              </div>
+              <RadioGroup
+                value={settings.translationDisplay}
+                onValueChange={(value) => updateSettings({ translationDisplay: value as TranslationDisplay })}
+                className="space-y-2"
+              >
+                {translationDisplayOptions.map((option) => (
+                  <label
+                    key={option.value}
+                    className={cn(
+                      "flex items-center gap-3 p-3 rounded-lg border-2 cursor-pointer transition-all",
+                      settings.translationDisplay === option.value
+                        ? "border-primary bg-primary/10"
+                        : "border-border hover:border-primary/50"
+                    )}
+                  >
+                    <RadioGroupItem value={option.value} />
+                    <span className="font-medium">{option.label}</span>
+                  </label>
+                ))}
+              </RadioGroup>
+            </section>
+
             {/* Arabic Font */}
             <section>
               <div className="flex items-center gap-2 mb-4">
@@ -200,14 +255,12 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose })
                       <span className="font-medium">{font.label}</span>
                     </div>
                     <span 
-                      className="text-xl"
-                      style={{
-                        fontFamily: font.value === 'uthmani' 
-                          ? "'UthmanicHafs', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif" 
-                          : font.value === 'indopak' 
-                            ? "'IndoPak', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif"
-                            : "'Noorehuda', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif",
-                      }}
+                      className={cn(
+                        "text-xl",
+                        font.value === 'noorehuda' && 'font-noorehuda',
+                        font.value === 'uthmani' && 'font-uthmani',
+                        font.value === 'indopak' && 'font-indopak'
+                      )}
                       dir="rtl"
                     >
                       {font.sample}
@@ -232,19 +285,50 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose })
                 className="w-full"
               />
               <p 
-                className="mt-3 text-center text-primary break-words"
-                style={{ 
-                  fontSize: `${settings.arabicFontSize}px`,
-                  fontFamily: settings.arabicFont === 'uthmani' 
-                    ? "'UthmanicHafs', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif" 
-                    : settings.arabicFont === 'indopak' 
-                      ? "'IndoPak', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif"
-                      : "'Noorehuda', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif",
-                }}
+                className={cn(
+                  "mt-3 text-center text-primary break-words",
+                  settings.arabicFont === 'noorehuda' && 'font-noorehuda',
+                  settings.arabicFont === 'uthmani' && 'font-uthmani',
+                  settings.arabicFont === 'indopak' && 'font-indopak'
+                )}
+                style={{ fontSize: `${settings.arabicFontSize}px` }}
                 dir="rtl"
               >
                 بِسۡمِ ٱللَّهِ
               </p>
+            </section>
+
+            {/* Translation Font */}
+            <section>
+              <div className="flex items-center gap-2 mb-4">
+                <Type className="h-5 w-5 text-primary" />
+                <h3 className="font-semibold">Translation Font</h3>
+              </div>
+              <RadioGroup
+                value={settings.translationFont}
+                onValueChange={(value) => updateSettings({ translationFont: value as TranslationFont })}
+                className="space-y-2"
+              >
+                {translationFonts.map((font) => (
+                  <label
+                    key={font.value}
+                    className={cn(
+                      "flex items-center gap-3 p-3 rounded-lg border-2 cursor-pointer transition-all",
+                      settings.translationFont === font.value
+                        ? "border-primary bg-primary/10"
+                        : "border-border hover:border-primary/50"
+                    )}
+                  >
+                    <RadioGroupItem value={font.value} />
+                    <span 
+                      className="font-medium"
+                      style={{ fontFamily: getTranslationFontFamily(font.value) }}
+                    >
+                      {font.label}
+                    </span>
+                  </label>
+                ))}
+              </RadioGroup>
             </section>
 
             {/* Translation Font Size */}
@@ -263,7 +347,10 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose })
               />
               <p 
                 className="mt-3 text-center break-words"
-                style={{ fontSize: `${settings.translationFontSize}px` }}
+                style={{ 
+                  fontSize: `${settings.translationFontSize}px`,
+                  fontFamily: getTranslationFontFamily(settings.translationFont)
+                }}
               >
                 In the name of Allah
               </p>

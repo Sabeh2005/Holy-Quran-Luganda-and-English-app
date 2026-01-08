@@ -6,9 +6,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { useQuranStore } from '@/store/quranStore';
-import type { CombinedVerse, BookmarkColor, HighlightColor } from '@/types/quran';
+import type { CombinedVerse, BookmarkColor, HighlightColor, TranslationFont } from '@/types/quran';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
@@ -65,6 +64,17 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
     }
   };
 
+  const getTranslationFontFamily = (font: TranslationFont): string => {
+    switch (font) {
+      case 'times-new-roman': return '"Times New Roman", Times, serif';
+      case 'tw-cen-mt': return '"Tw Cen MT", "Century Gothic", sans-serif';
+      case 'georgia': return 'Georgia, serif';
+      case 'palatino': return '"Palatino Linotype", "Book Antiqua", Palatino, serif';
+      case 'garamond': return 'Garamond, "Times New Roman", serif';
+      default: return 'system-ui, sans-serif';
+    }
+  };
+
   const getBookmarkColorClass = () => {
     if (!bookmark?.color) return '';
     const found = bookmarkColors.find(b => b.color === bookmark.color);
@@ -72,7 +82,15 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
   };
 
   const handleCopy = async () => {
-    const text = `${verse.arabic}\n\n${verse.luganda}\n\n${verse.english}\n\n— ${surahName} (${verse.verseNumber})`;
+    let text = verse.arabic;
+    if (settings.translationDisplay === 'all' || settings.translationDisplay === 'luganda') {
+      text += `\n\n${verse.luganda}`;
+    }
+    if (settings.translationDisplay === 'all' || settings.translationDisplay === 'english') {
+      text += `\n\n${verse.english}`;
+    }
+    text += `\n\n— ${surahName} (${verse.verseNumber})`;
+    
     await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -83,7 +101,14 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
   };
 
   const handleShare = async () => {
-    const text = `${verse.arabic}\n\n${verse.luganda}\n\n${verse.english}\n\n— ${surahName} (${verse.verseNumber})`;
+    let text = verse.arabic;
+    if (settings.translationDisplay === 'all' || settings.translationDisplay === 'luganda') {
+      text += `\n\n${verse.luganda}`;
+    }
+    if (settings.translationDisplay === 'all' || settings.translationDisplay === 'english') {
+      text += `\n\n${verse.english}`;
+    }
+    text += `\n\n— ${surahName} (${verse.verseNumber})`;
     
     if (navigator.share) {
       try {
@@ -131,6 +156,9 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
     }
   };
 
+  const showLuganda = settings.translationDisplay === 'all' || settings.translationDisplay === 'luganda';
+  const showEnglish = settings.translationDisplay === 'all' || settings.translationDisplay === 'english';
+
   return (
     <div 
       className={cn(
@@ -156,17 +184,12 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
         </div>
 
         <div className="flex-1 min-w-0 space-y-4">
-          {/* Arabic text - with word-wrap for long text */}
+          {/* Arabic text */}
           <p 
             className={cn("arabic-text text-right leading-loose break-words", getArabicFontClass())}
             style={{ 
               fontSize: `${settings.arabicFontSize}px`,
               color: settings.arabicFontColor,
-              fontFamily: settings.arabicFont === 'uthmani' 
-                ? "'UthmanicHafs', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif" 
-                : settings.arabicFont === 'indopak' 
-                  ? "'IndoPak', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif"
-                  : "'Noorehuda', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif",
               wordBreak: 'break-word',
               overflowWrap: 'break-word',
             }}
@@ -176,36 +199,42 @@ export const VerseCard: React.FC<VerseCardProps> = ({ verse, surahNumber, surahN
           </p>
 
           {/* Luganda translation */}
-          <p 
-            className="translation-text border-l-2 border-primary/30 pl-4 break-words"
-            style={{ 
-              fontSize: `${settings.translationFontSize}px`,
-              color: settings.translationFontColor,
-              wordBreak: 'break-word',
-              overflowWrap: 'break-word',
-            }}
-          >
-            <span className="text-xs font-semibold text-primary uppercase tracking-wide block mb-1">
-              Luganda
-            </span>
-            {verse.luganda}
-          </p>
+          {showLuganda && (
+            <p 
+              className="translation-text border-l-2 border-primary/30 pl-4 break-words"
+              style={{ 
+                fontSize: `${settings.translationFontSize}px`,
+                color: settings.translationFontColor,
+                fontFamily: getTranslationFontFamily(settings.translationFont),
+                wordBreak: 'break-word',
+                overflowWrap: 'break-word',
+              }}
+            >
+              <span className="text-xs font-semibold text-primary uppercase tracking-wide block mb-1">
+                Luganda
+              </span>
+              {verse.luganda}
+            </p>
+          )}
 
           {/* English translation */}
-          <p 
-            className="translation-text border-l-2 border-secondary-foreground/30 pl-4 break-words"
-            style={{ 
-              fontSize: `${settings.translationFontSize}px`,
-              color: settings.translationFontColor,
-              wordBreak: 'break-word',
-              overflowWrap: 'break-word',
-            }}
-          >
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide block mb-1">
-              English
-            </span>
-            {verse.english}
-          </p>
+          {showEnglish && (
+            <p 
+              className="translation-text border-l-2 border-secondary-foreground/30 pl-4 break-words"
+              style={{ 
+                fontSize: `${settings.translationFontSize}px`,
+                color: settings.translationFontColor,
+                fontFamily: getTranslationFontFamily(settings.translationFont),
+                wordBreak: 'break-word',
+                overflowWrap: 'break-word',
+              }}
+            >
+              <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide block mb-1">
+                English
+              </span>
+              {verse.english}
+            </p>
+          )}
         </div>
       </div>
 
